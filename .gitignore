@@ -1,0 +1,15 @@
+# ---- Python environment and caches (re-created from requirements.txt) ----
+.venv/
+__pycache__/
+*.pyc
+
+# ---- Editor and system files ----
+.vscode/
+Thumbs.db
+desktop.ini
+
+# ---- Short test runs (not part of the published results) ----
+results/quick_*.json
+
+# ---- Private backup copies of the database (never upload) ----
+results/*_backup.db

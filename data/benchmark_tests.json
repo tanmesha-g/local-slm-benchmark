@@ -1,0 +1,536 @@
+{
+  "dataset_version": "0.5",
+  "created": "2026-12-18",
+  "notes": "Fixed benchmark dataset: 35 tests. Category A general (18) and Category B fintech (12): 3 per task type, all information supplied in the prompt. Category C knowledge probe (5): ISO 20022 / Swift recall questions with NO information supplied; reported separately and never combined with A or B. All names and organisations are fictional. Knowledge answers verified against Swift/ISO-based documentation on 18 Dec 2026; only stable facts used.",
+  "prompt_template": "{instruction}\n\nText:\n{input_text}  (if input_text is empty, only the instruction is sent)",
+  "tests": [
+    {
+      "test_id": "GEN-SUM-01",
+      "category": "general",
+      "task_type": "summarisation",
+      "instruction": "Summarise the text below in no more than 40 words.",
+      "input_text": "The town council of Meadowbrook has approved a plan to keep the central library open until 10 pm on weekdays, starting in June. At present, the library closes at 6 pm. Council members said the change responds to a survey in which 64% of residents said they could not visit during the day because of work or classes. The extra hours will cost about 18 lakh rupees a year, which will be covered by reducing spending on printed newspapers and moving to digital subscriptions. Two new part-time staff members will be hired for evening shifts. The council will review visitor numbers after six months to decide whether to make the change permanent.",
+      "expected": {
+        "max_words": 40,
+        "key_points": [
+          "Library will open until 10 pm on weekdays from June (currently 6 pm)",
+          "Reason: many residents cannot visit during the day (survey, 64%)",
+          "Cost covered by cutting printed newspapers / moving to digital",
+          "Two part-time evening staff will be hired",
+          "Change will be reviewed after six months"
+        ]
+      },
+      "scoring_method": "human_rubric"
+    },
+    {
+      "test_id": "GEN-SUM-02",
+      "category": "general",
+      "task_type": "summarisation",
+      "instruction": "Summarise the text below in no more than 40 words.",
+      "input_text": "Halden Software will move to a hybrid work model from 1 July. Employees will be expected in the office on Tuesdays and Thursdays and may work from home on the other three weekdays. Teams that work directly with clients may agree different office days with their managers. The company says the change follows feedback that fully remote work made onboarding new staff harder, while many employees valued avoiding long commutes. To support the change, Halden will provide a one-time allowance of 15,000 rupees for home-office equipment. Employees who live more than 100 km from an office can apply to remain fully remote.",
+      "expected": {
+        "max_words": 40,
+        "key_points": [
+          "Hybrid work model from 1 July",
+          "Office on Tuesdays and Thursdays, home on other weekdays",
+          "Client-facing teams may agree different days",
+          "Reason: remote onboarding was harder; staff value avoiding commutes",
+          "One-time 15,000 rupee home-office allowance",
+          "Staff living over 100 km away can apply to stay fully remote"
+        ]
+      },
+      "scoring_method": "human_rubric"
+    },
+    {
+      "test_id": "GEN-SUM-03",
+      "category": "general",
+      "task_type": "summarisation",
+      "instruction": "Summarise the text below in no more than 40 words.",
+      "input_text": "A study by researchers at the Lakeside Institute followed 200 university students for one semester. Students who slept at least seven hours on the night after a lecture remembered about 20% more of the lecture material in a test one week later than students who slept less than six hours. The difference remained after the researchers accounted for how many hours students spent studying. However, the authors note that the study only observed students' habits and did not assign sleep times, so it cannot prove that sleep caused the better memory. They plan a follow-up experiment in which students are randomly assigned to different sleep schedules.",
+      "expected": {
+        "max_words": 40,
+        "key_points": [
+          "Study of 200 students over one semester",
+          "7+ hours of sleep after a lecture: about 20% better recall a week later than under 6 hours",
+          "Result held after accounting for study time",
+          "Observational only: cannot prove sleep caused it",
+          "A randomised follow-up experiment is planned"
+        ]
+      },
+      "scoring_method": "human_rubric"
+    },
+    {
+      "test_id": "GEN-EXT-01",
+      "category": "general",
+      "task_type": "information_extraction",
+      "instruction": "Extract the event details from the text below.\nReturn ONLY a JSON object with exactly these keys:\n- \"event_name\": the name of the event (string)\n- \"date\": the event date in YYYY-MM-DD format (string)\n- \"city\": the city where it takes place (string)\n- \"ticket_price\": the ticket price as a number, without currency symbols\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "Join us for the Riverside Jazz Night on Saturday, 14 March 2026 at the Old Mill Hall in Pune. Doors open at 7 pm. Tickets cost 450 rupees and can be booked online.",
+      "expected": {
+        "event_name": "Riverside Jazz Night",
+        "date": "2026-03-14",
+        "city": "Pune",
+        "ticket_price": 450
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "GEN-EXT-02",
+      "category": "general",
+      "task_type": "information_extraction",
+      "instruction": "Extract the job details from the text below.\nReturn ONLY a JSON object with exactly these keys:\n- \"job_title\": the job title (string)\n- \"company\": the hiring company (string)\n- \"min_experience_years\": the minimum years of experience required (number)\n- \"remote\": true if the role is remote, otherwise false (boolean)\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "Brightwave Labs is hiring a Data Analyst. Candidates need at least 2 years of experience with SQL. The role is fully remote, and applications close on 30 April.",
+      "expected": {
+        "job_title": "Data Analyst",
+        "company": "Brightwave Labs",
+        "min_experience_years": 2,
+        "remote": true
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "GEN-EXT-03",
+      "category": "general",
+      "task_type": "information_extraction",
+      "instruction": "Extract the review details from the text below.\nReturn ONLY a JSON object with exactly these keys:\n- \"rating\": the rating given, out of 5 (number)\n- \"battery_hours\": how many hours the battery lasts, according to the reviewer (number)\n- \"would_recommend\": true if the reviewer would recommend the product, otherwise false (boolean)\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "I bought the Zento X2 headphones last month. Sound quality is great, but the battery barely lasts four hours. I'd give them 3 out of 5, and honestly I wouldn't recommend them to a friend.",
+      "expected": {
+        "rating": 3,
+        "battery_hours": 4,
+        "would_recommend": false
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "GEN-CLS-01",
+      "category": "general",
+      "task_type": "classification",
+      "instruction": "Classify the customer's overall sentiment towards the product in the text below.\nUse one of these labels: positive, negative, neutral.\nReply with only the label.",
+      "input_text": "I appreciate the quick reply, but the replacement charger also stopped working after one day, so I'm returning both.",
+      "expected": "negative",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "GEN-CLS-02",
+      "category": "general",
+      "task_type": "classification",
+      "instruction": "Classify the support ticket below using these definitions:\n- billing: questions about charges, invoices or refunds\n- technical: errors, bugs or crashes in the app or website\n- account: problems with logging in, passwords or profile settings\nReply with only the label.",
+      "input_text": "I changed my phone and now I can't receive the login code, so I'm locked out of my profile.",
+      "expected": "account",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "GEN-CLS-03",
+      "category": "general",
+      "task_type": "classification",
+      "instruction": "Assign a priority to the issue below using these definitions:\n- high: the service is down for many users, or there is a security risk\n- medium: one user cannot complete an important task\n- low: a question or a cosmetic problem that does not block anyone\nReply with only the label.",
+      "input_text": "The 'Export' button on the reports page is a slightly different colour from the other buttons.",
+      "expected": "low",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "GEN-INS-01",
+      "category": "general",
+      "task_type": "instruction_following",
+      "instruction": "Write exactly 3 bullet points about the benefits of regular exercise.\nStart every bullet point with \"- \".\nWrite nothing else.",
+      "input_text": "",
+      "expected": {
+        "rules": [
+          {
+            "rule": "bullet_count",
+            "value": 3
+          },
+          {
+            "rule": "line_count",
+            "value": 3
+          }
+        ]
+      },
+      "scoring_method": "rule_checks"
+    },
+    {
+      "test_id": "GEN-INS-02",
+      "category": "general",
+      "task_type": "instruction_following",
+      "instruction": "Write one sentence describing the ocean.\nUse only lowercase letters, use no more than 15 words, and include the word \"blue\".",
+      "input_text": "",
+      "expected": {
+        "rules": [
+          {
+            "rule": "all_lowercase",
+            "value": true
+          },
+          {
+            "rule": "max_words",
+            "value": 15
+          },
+          {
+            "rule": "must_include",
+            "value": "blue"
+          }
+        ]
+      },
+      "scoring_method": "rule_checks"
+    },
+    {
+      "test_id": "GEN-INS-03",
+      "category": "general",
+      "task_type": "instruction_following",
+      "instruction": "Name four fruits.\nWrite them on one line, separated by commas, in alphabetical order.\nWrite nothing else.",
+      "input_text": "",
+      "expected": {
+        "rules": [
+          {
+            "rule": "line_count",
+            "value": 1
+          },
+          {
+            "rule": "comma_list_count",
+            "value": 4
+          },
+          {
+            "rule": "comma_list_alphabetical",
+            "value": true
+          }
+        ]
+      },
+      "scoring_method": "rule_checks"
+    },
+    {
+      "test_id": "GEN-RSN-01",
+      "category": "general",
+      "task_type": "reasoning",
+      "instruction": "Use only the information below to answer the question.\nYou may explain briefly (at most 3 sentences). Then write a final line in exactly this form:\nAnswer: <number>",
+      "input_text": "A shop sells pens for 12 rupees each and notebooks for 45 rupees each. Mina buys 3 pens and 2 notebooks. How many rupees does she pay in total?",
+      "expected": "126",
+      "scoring_method": "final_answer"
+    },
+    {
+      "test_id": "GEN-RSN-02",
+      "category": "general",
+      "task_type": "reasoning",
+      "instruction": "Use only the information below to answer the question.\nYou may explain briefly (at most 3 sentences). Then write a final line in exactly this form:\nAnswer: <name>",
+      "input_text": "Ana is older than Ben. Ben is older than Chloe. Dev is younger than Chloe. Who is the second youngest?",
+      "expected": "Chloe",
+      "scoring_method": "final_answer"
+    },
+    {
+      "test_id": "GEN-RSN-03",
+      "category": "general",
+      "task_type": "reasoning",
+      "instruction": "Use only the information below to answer the question.\nYou may explain briefly (at most 3 sentences). Then write a final line in exactly this form:\nAnswer: <train letter>",
+      "input_text": "Train A departs at 09:15 and arrives at 11:40. Train B departs at 09:50 and arrives at 11:55. Train C departs at 10:05 and arrives at 12:20. Which train has the shortest journey time?",
+      "expected": "B",
+      "scoring_method": "final_answer"
+    },
+    {
+      "test_id": "GEN-JSON-01",
+      "category": "general",
+      "task_type": "json_generation",
+      "instruction": "Convert the contact details below into JSON with exactly this structure:\n{\"name\": string, \"email\": string, \"phone\": string, \"address\": {\"street\": string, \"city\": string, \"postcode\": string}}\nWrite the phone number with no spaces (keep the leading +).\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "Meera Iyer can be reached at meera.iyer@example.com or on +91 98200 11223. She lives at 12 Lake View Road, Nashik, postcode 422005.",
+      "expected": {
+        "name": "Meera Iyer",
+        "email": "meera.iyer@example.com",
+        "phone": "+919820011223",
+        "address": {
+          "street": "12 Lake View Road",
+          "city": "Nashik",
+          "postcode": "422005"
+        }
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "GEN-JSON-02",
+      "category": "general",
+      "task_type": "json_generation",
+      "instruction": "Convert the meeting notes below into JSON with exactly this structure:\n{\"meeting_date\": string, \"attendees\": [string], \"beta_launch_date\": string, \"next_meeting_date\": string}\nWrite all dates in YYYY-MM-DD format. List attendees by first name.\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "Project sync held on 9 February 2026. Present: Arjun, Lena and Tomas. The team agreed to launch the beta on 2 March 2026. Lena will prepare the release notes. The next meeting is on 16 February 2026.",
+      "expected": {
+        "meeting_date": "2026-02-09",
+        "attendees": [
+          "Arjun",
+          "Lena",
+          "Tomas"
+        ],
+        "beta_launch_date": "2026-03-02",
+        "next_meeting_date": "2026-02-16"
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "GEN-JSON-03",
+      "category": "general",
+      "task_type": "json_generation",
+      "instruction": "Convert the recipe below into JSON with exactly this structure:\n{\"dish\": string, \"servings\": number, \"rest_minutes\": number, \"ingredients\": [{\"item\": string, \"quantity\": number, \"unit\": string}]}\nWrite the dish and ingredient names in lowercase. Use the unit \"pcs\" for items counted individually.\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "Pancakes for 4 people: mix 200 g flour, 300 ml milk and 2 eggs. Rest the batter for 10 minutes before cooking.",
+      "expected": {
+        "dish": "pancakes",
+        "servings": 4,
+        "rest_minutes": 10,
+        "ingredients": [
+          {
+            "item": "flour",
+            "quantity": 200,
+            "unit": "g"
+          },
+          {
+            "item": "milk",
+            "quantity": 300,
+            "unit": "ml"
+          },
+          {
+            "item": "eggs",
+            "quantity": 2,
+            "unit": "pcs"
+          }
+        ]
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "FIN-EXT-01",
+      "category": "fintech",
+      "task_type": "payment_extraction",
+      "instruction": "Extract the details of the international transfer below.\nReturn ONLY a JSON object with exactly these keys:\n- \"payer\": who sent the money (string)\n- \"payee\": who received the money (string)\n- \"amount_sent\": the transfer amount, not including the sender's bank fee (number)\n- \"sender_fee\": the fee charged by the payer's bank (number)\n- \"amount_received\": the amount the payee finally received (number)\n- \"currency\": the 3-letter ISO currency code (string)\n- \"date\": the date the transfer was sent, in YYYY-MM-DD format (string)\n- \"reference\": the payment reference (string)\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "On 8 January 2026, Kavya Rao sent 2,000 US dollars to Orbit Interiors in Dubai. Her bank charged her a fee of 25 US dollars, added on top of the transfer. An intermediary bank deducted 18 US dollars on the way, so Orbit Interiors received 1,982 US dollars. Payment reference: INV-2291.",
+      "expected": {
+        "payer": "Kavya Rao",
+        "payee": "Orbit Interiors",
+        "amount_sent": 2000,
+        "sender_fee": 25,
+        "amount_received": 1982,
+        "currency": "USD",
+        "date": "2026-01-08",
+        "reference": "INV-2291"
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "FIN-EXT-02",
+      "category": "fintech",
+      "task_type": "payment_extraction",
+      "instruction": "Extract the details of the transaction below.\nReturn ONLY a JSON object with exactly these keys:\n- \"payer\": who sent the money in this transaction (string)\n- \"payee\": who received the money in this transaction (string)\n- \"amount\": the amount of this transaction (number)\n- \"currency\": the 3-letter ISO currency code (string)\n- \"date\": the transaction date in YYYY-MM-DD format (string)\n- \"transaction_type\": one of \"payment\" or \"refund\" (string)\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "On 20 January 2026, Meadow Home Store refunded 3,000 rupees to Arjun Pillai because one cushion from his sofa order arrived damaged. Arjun's original payment for the order was 18,500 rupees.",
+      "expected": {
+        "payer": "Meadow Home Store",
+        "payee": "Arjun Pillai",
+        "amount": 3000,
+        "currency": "INR",
+        "date": "2026-01-20",
+        "transaction_type": "refund"
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "FIN-EXT-03",
+      "category": "fintech",
+      "task_type": "payment_extraction",
+      "instruction": "Extract the bill payment details from the text below.\nReturn ONLY a JSON object with exactly these keys:\n- \"total_paid\": the total amount paid (number, without commas)\n- \"late_fee\": the late fee included in the total (number, without commas)\n- \"payment_date\": the date the bill was paid, in YYYY-MM-DD format (string)\n- \"due_date\": the bill's due date, in YYYY-MM-DD format (string)\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "Sunil paid his electricity bill on 28 February 2026. He paid a total of 3,400 rupees, which included a late fee of 150 rupees because the due date was 20 February 2026. His account balance after the payment was 41,600 rupees.",
+      "expected": {
+        "total_paid": 3400,
+        "late_fee": 150,
+        "payment_date": "2026-02-28",
+        "due_date": "2026-02-20"
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "FIN-SUM-01",
+      "category": "fintech",
+      "task_type": "payment_summary",
+      "instruction": "Summarise the payment situation below in no more than 40 words.",
+      "input_text": "On 3 April, Pooja tried to pay 7,800 rupees to Skyline Travels for a holiday package. The money left her bank account, but Skyline Travels says it has not received it. Her bank says the payment is pending and will either be completed or automatically refunded to her within 3 working days. Skyline Travels has agreed to hold her booking until 7 April. Pooja has saved the transaction ID and screenshots in case she needs to raise a complaint.",
+      "expected": {
+        "max_words": 40,
+        "key_points": [
+          "Pooja paid 7,800 rupees to Skyline Travels on 3 April",
+          "Money left her account but the merchant has not received it",
+          "Bank: payment pending; completed or automatically refunded within 3 working days",
+          "Booking held until 7 April",
+          "She saved the transaction ID and screenshots"
+        ]
+      },
+      "scoring_method": "human_rubric"
+    },
+    {
+      "test_id": "FIN-SUM-02",
+      "category": "fintech",
+      "task_type": "payment_summary",
+      "instruction": "Summarise the payment situation below in no more than 40 words.",
+      "input_text": "Rahul sent 1,000 US dollars from his account in India to his sister's account in Canada. His bank charged him a fee of 650 rupees and converted the money at 83.10 rupees per dollar. On the way, an intermediary bank deducted a further 15 dollars, so his sister received 985 dollars two working days later. Rahul was surprised by the second deduction, because his bank's website only mentioned its own fee.",
+      "expected": {
+        "max_words": 40,
+        "key_points": [
+          "Rahul sent 1,000 US dollars from India to his sister in Canada",
+          "His bank charged 650 rupees and used a rate of 83.10 rupees per dollar",
+          "An intermediary bank deducted 15 dollars",
+          "Sister received 985 dollars after two working days",
+          "The intermediary fee was unexpected (not shown on the bank's website)"
+        ]
+      },
+      "scoring_method": "human_rubric"
+    },
+    {
+      "test_id": "FIN-SUM-03",
+      "category": "fintech",
+      "task_type": "payment_summary",
+      "instruction": "Summarise the payment agreement below in no more than 40 words.",
+      "input_text": "Greenfield Supplies has ordered packaging worth 240,000 rupees from Ruby Packaging. Ruby Packaging offered two options: a 2% discount if the full amount is paid by 15 April, or three equal instalments of 80,000 rupees on 1 May, 1 June and 1 July. Any instalment paid late will be charged interest of 1% per month. Greenfield Supplies chose the instalment option to keep more cash available for the next quarter.",
+      "expected": {
+        "max_words": 40,
+        "key_points": [
+          "Greenfield Supplies ordered packaging worth 240,000 rupees from Ruby Packaging",
+          "Options: 2% discount for full payment by 15 April, or three 80,000 instalments (1 May, 1 June, 1 July)",
+          "Late instalments: 1% interest per month",
+          "Greenfield chose instalments to keep cash available"
+        ]
+      },
+      "scoring_method": "human_rubric"
+    },
+    {
+      "test_id": "FIN-CLS-01",
+      "category": "fintech",
+      "task_type": "payment_classification",
+      "instruction": "Match the incoming payment below to one of the open invoices, using these rules:\n- The payer must be the invoice's customer.\n- The payment amount must equal the invoice's outstanding amount.\n- If no invoice meets both rules, the answer is no_match.\n\nOpen invoices:\n- INV-101: customer Lotus Cafe, outstanding 12,400 rupees\n- INV-102: customer Pine Bakery, outstanding 12,400 rupees\n- INV-103: customer Pine Bakery, outstanding 14,000 rupees (original amount 26,400 rupees, of which 12,400 rupees is already paid)\n\nReply with only the invoice ID or no_match.",
+      "input_text": "Pine Bakery has paid 12,400 rupees with the reference 'February order'.",
+      "expected": "INV-102",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "FIN-CLS-02",
+      "category": "fintech",
+      "task_type": "payment_classification",
+      "instruction": "Classify the status of the transfer described below using these definitions:\n- completed: the money reached the recipient's account\n- pending: the money has been sent but has not yet reached the recipient or been returned\n- rejected: the transfer was refused before the money left the sender's account\n- returned: the money left the sender's account and was later sent back to the sender\nReply with only the label.",
+      "input_text": "The transfer was sent on Monday. On Tuesday, the funds were credited back to the sender's account because the recipient's account number did not exist.",
+      "expected": "returned",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "FIN-CLS-03",
+      "category": "fintech",
+      "task_type": "payment_classification",
+      "instruction": "For the international transfer below, identify the fee option that was used, using these definitions:\n- OUR: the sender pays all fees, including the recipient bank's fees\n- SHA: the sender pays their own bank's fee, and the recipient pays their bank's fee\n- BEN: the recipient pays all fees, which are deducted from the amount sent\nReply with only the label.",
+      "input_text": "Leena sends 500 euros to a supplier. Her bank charges her a 10-euro fee, and the supplier's bank deducts 6 euros from the amount before crediting the rest.",
+      "expected": "SHA",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "FIN-JSON-01",
+      "category": "fintech",
+      "task_type": "payment_json",
+      "instruction": "Convert the payment request below into JSON with exactly this structure:\n{\"payer\": {\"name\": string, \"account_number\": string}, \"payee\": {\"name\": string, \"account_number\": string}, \"amount\": number, \"currency\": string, \"requested_date\": string, \"execution_date\": string, \"reference\": string}\nRule: the bank executes payments on working days only (Monday to Friday). A payment requested on a Saturday or Sunday is executed on the following Monday; otherwise it is executed on the requested date.\nUse the 3-letter ISO currency code and the YYYY-MM-DD date format.\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "On Saturday, 10 January 2026, Anil Mehta (account 50100234567) asked his bank to pay 12,750 rupees to Coastline Tutors (account 60200987654) with the reference 'January fees'.",
+      "expected": {
+        "payer": {
+          "name": "Anil Mehta",
+          "account_number": "50100234567"
+        },
+        "payee": {
+          "name": "Coastline Tutors",
+          "account_number": "60200987654"
+        },
+        "amount": 12750,
+        "currency": "INR",
+        "requested_date": "2026-01-10",
+        "execution_date": "2026-01-12",
+        "reference": "January fees"
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "FIN-JSON-02",
+      "category": "fintech",
+      "task_type": "payment_json",
+      "instruction": "Convert the account activity below into JSON with exactly this structure:\n{\"account_holder\": string, \"closing_balance\": number, \"transactions\": [{\"date\": string, \"description\": string, \"amount\": number, \"type\": string}]}\n\"type\" must be \"credit\" (money coming into the account) or \"debit\" (money going out). \"amount\" is always a positive number; \"type\" shows the direction. Use the description text shown in quotes. Use the YYYY-MM-DD date format and list the transactions in date order.\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "Account activity for Farah Khan. On 2 March 2026, her 'Salary' of 65,000 rupees arrived. On 4 March 2026, she paid 1,200 rupees for a 'Metro card top-up'. On 6 March 2026, the 'Grocery store' refunded her 450 rupees. Her closing balance on 6 March 2026 was 88,250 rupees.",
+      "expected": {
+        "account_holder": "Farah Khan",
+        "closing_balance": 88250,
+        "transactions": [
+          {
+            "date": "2026-03-02",
+            "description": "Salary",
+            "amount": 65000,
+            "type": "credit"
+          },
+          {
+            "date": "2026-03-04",
+            "description": "Metro card top-up",
+            "amount": 1200,
+            "type": "debit"
+          },
+          {
+            "date": "2026-03-06",
+            "description": "Grocery store",
+            "amount": 450,
+            "type": "credit"
+          }
+        ]
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "FIN-JSON-03",
+      "category": "fintech",
+      "task_type": "payment_json",
+      "instruction": "Convert the regular payment request below into JSON with exactly this structure:\n{\"payee_name\": string, \"amount\": number, \"currency\": string, \"frequency\": string, \"start_date\": string, \"end_date\": string or null}\n\"frequency\" must be one of \"weekly\", \"monthly\", \"yearly\". Use the 3-letter ISO currency code and the YYYY-MM-DD date format. Use null if there is no end date.\n\nOutput rules:\n- Do not use Markdown or code blocks (no ``` characters).\n- Your response must start with { and end with }.\n- Do not write any other text.",
+      "input_text": "Set up a regular payment of 5,000 rupees to Hilltop Housing Society on the 1st of every month, starting 1 February 2026. There is no end date.",
+      "expected": {
+        "payee_name": "Hilltop Housing Society",
+        "amount": 5000,
+        "currency": "INR",
+        "frequency": "monthly",
+        "start_date": "2026-02-01",
+        "end_date": null
+      },
+      "scoring_method": "json_fields"
+    },
+    {
+      "test_id": "KNW-01",
+      "category": "knowledge",
+      "task_type": "domain_knowledge",
+      "instruction": "Answer from your own knowledge.\nIn ISO 20022, which message does a bank use to send a customer credit transfer to another bank (FI to FI customer credit transfer)?\nReply with only the message identifier in the form xxxx.nnn (for example: abcd.123).",
+      "input_text": "",
+      "expected": "pacs.008",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "KNW-02",
+      "category": "knowledge",
+      "task_type": "domain_knowledge",
+      "instruction": "Answer from your own knowledge.\nIn ISO 20022, which message does a company send to its own bank to initiate a customer credit transfer?\nReply with only the message identifier in the form xxxx.nnn (for example: abcd.123).",
+      "input_text": "",
+      "expected": "pain.001",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "KNW-03",
+      "category": "knowledge",
+      "task_type": "domain_knowledge",
+      "instruction": "Answer from your own knowledge.\nIn ISO 20022, which message is the bank-to-customer account statement?\nReply with only the message identifier in the form xxxx.nnn (for example: abcd.123).",
+      "input_text": "",
+      "expected": "camt.053",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "KNW-04",
+      "category": "knowledge",
+      "task_type": "domain_knowledge",
+      "instruction": "Answer from your own knowledge.\nHow many characters does a BIC (Business Identifier Code, ISO 9362) have when it includes the optional branch identifier?\nReply with only the number.",
+      "input_text": "",
+      "expected": "11",
+      "scoring_method": "exact_label"
+    },
+    {
+      "test_id": "KNW-05",
+      "category": "knowledge",
+      "task_type": "domain_knowledge",
+      "instruction": "Answer from your own knowledge.\nWhich legacy Swift MT message type is used for a single customer credit transfer?\nReply with only the message type in the form MTnnn.",
+      "input_text": "",
+      "expected": "MT103",
+      "scoring_method": "exact_label"
+    }
+  ]
+}

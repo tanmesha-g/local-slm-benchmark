@@ -1,0 +1,8 @@
+# Python libraries for the Local SLM benchmark (tested with Python 3.12.10 on Windows 11)
+# Install with:  pip install -r requirements.txt
+# Ollama itself is a separate program: https://ollama.com/download
+ollama==0.6.5
+psutil==7.2.2
+streamlit==1.69.0
+plotly==7.3.0
+pandas==3.1.2

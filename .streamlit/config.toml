@@ -1,0 +1,7 @@
+[browser]
+# Do not send anonymous usage statistics to Streamlit: the dashboard stays fully local
+gatherUsageStats = false
+
+[server]
+# Only this laptop can open the dashboard (not other devices on the same Wi-Fi)
+address = "localhost"
